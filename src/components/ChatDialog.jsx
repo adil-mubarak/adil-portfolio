@@ -27,8 +27,7 @@ export default function ChatDock() {
       </button>
       {open && (
         <div className="dock" role="dialog" aria-modal="false" aria-label="Ask about Adil">
-          <button type="button" className="dock-close" onClick={() => setOpen(false)} aria-label="Close chat">Close</button>
-          <ChatPanel id="dock" autoFocus />
+          <ChatPanel id="dock" autoFocus onClose={() => setOpen(false)} />
         </div>
       )}
     </>

@@ -3,7 +3,7 @@ import { useChat } from "../hooks/useChat";
 import { SUGGESTIONS } from "../data/profile";
 
 /** The conversation UI. Used inline in the hero and inside the floating dialog. */
-export default function ChatPanel({ id = "chat", autoFocus = false }) {
+export default function ChatPanel({ id = "chat", autoFocus = false, onClose }) {
   const { messages, busy, send, reset } = useChat();
   const [draft, setDraft] = useState("");
   const log = useRef(null);
@@ -37,7 +37,10 @@ export default function ChatPanel({ id = "chat", autoFocus = false }) {
           <h2>Ask about Adil</h2>
           <p>An AI assistant that answers from this site</p>
         </div>
-        {!fresh && <button type="button" className="chat-reset" onClick={reset}>New chat</button>}
+        <div className="chat-actions">
+          {!fresh && <button type="button" className="chat-action" onClick={reset}>New chat</button>}
+          {onClose && <button type="button" className="chat-action" onClick={onClose} aria-label="Close chat">Close</button>}
+        </div>
       </header>
 
       <div className="chat-log" ref={log} tabIndex={0} role="log" aria-live="polite" aria-relevant="additions">

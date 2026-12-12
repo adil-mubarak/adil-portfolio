@@ -183,7 +183,7 @@ export default function WatchScene({ t }) {
               <path d={`M376 316 C 400 316, 400 ${y} , 420 ${y}`} fill="none" className={p.ok ? "so" : "sd"} strokeWidth="1.6" strokeDasharray={p.ok ? undefined : "4 4"} />
               <circle cx="440" cy={y} r="15" className={p.ok ? "fp so" : "fp sd"} strokeWidth="1.8" />
               <Txt x="440" y={y + 4} size="11" anchor="middle" cls={p.ok ? "fk" : "fd"}>{p.i}</Txt>
-              <Txt x="468" y={y + 4} size="14" cls={p.ok ? "fo" : "fh"}>{p.ok ? "✓" : "✕"}</Txt>
+              <Txt x="468" y={y + 4} size="14" cls={p.ok ? "fo" : "fw"}>{p.ok ? "✓" : "✕"}</Txt>
             </g>
           );
         })}

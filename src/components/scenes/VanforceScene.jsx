@@ -26,7 +26,7 @@ const INVOICE_AT = [13000, 13500];
 function chip(i, t) {
   if (i < 2 && t >= INVOICE_AT[i]) return ["INVOICED", "fo"];
   if (i === 2 && t >= 13000) return ["RESCHEDULED", "fd"];
-  if (t >= OUTCOME_AT[i]) return [["DELIVERED", "PARTIAL · 2 of 5 lines", "FAILED · shop closed"][i], i === 0 ? "fo" : "fh"];
+  if (t >= OUTCOME_AT[i]) return [["DELIVERED", "PARTIAL · 2 of 5 lines", "FAILED · shop closed"][i], i === 0 ? "fo" : "fw"];
   if (t >= 8600) return ["OUT FOR DELIVERY", "fk"];
   if (t >= ASSIGN_AT[i]) return [`ASSIGNED · stop ${i + 1}`, "fk"];
   if (t >= CONFIRM_AT[i] + 350) return ["CONFIRMED", "fd"];
@@ -126,8 +126,8 @@ export default function VanforceScene({ t }) {
         <Txt x="282" y="98" size="12" cls="fd">At the door</Txt>
         {[
           ["Stop 1", "Delivered in full", "fo"],
-          ["Stop 2", "3 lines cancelled", "fh"],
-          ["Stop 3", "Failed, reason saved", "fh"],
+          ["Stop 2", "3 lines cancelled", "fw"],
+          ["Stop 3", "Failed, reason saved", "fw"],
         ].map(([a, b, cls], i) => {
           const p = easeOut(seg(t, OUTCOME_AT[i], OUTCOME_AT[i] + 350));
           return (
