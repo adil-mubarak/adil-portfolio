@@ -1,22 +1,17 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import Work from "./components/Work";
 import Experience from "./components/Experience";
-import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import EngineeringApproach from "./components/EngineeringApproach";
-import GitHub from "./components/GitHub";
+import Approach from "./components/Approach";
+import OtherWork from "./components/OtherWork";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { useReveal } from "./hooks/useReveal";
 
 function App() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const storedTheme = window.localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    root.classList.toggle("dark", storedTheme ? storedTheme === "dark" : prefersDark);
-  }, []);
+  useReveal();
 
   return (
     <div className="site-shell">
@@ -24,12 +19,11 @@ function App() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <About />
+        <Work />
         <Experience />
-        <Projects />
         <Skills />
-        <EngineeringApproach />
-        <GitHub />
+        <Approach />
+        <OtherWork />
         <Contact />
       </main>
       <Footer />
