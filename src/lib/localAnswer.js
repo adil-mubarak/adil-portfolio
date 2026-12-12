@@ -9,7 +9,7 @@ export function localAnswer(question) {
   const q = words(question);
   const general = /\b(who|what does|what do you|about (him|adil)|introduce|summary|overview)\b/i.test(question);
   if (general && q.length <= 1) return `${ENTRIES[0].text}\n\n${brief(ENTRIES.find((e) => e.id === "experience").text)}`;
-  if (!q.length) return `Ask me about Adil's experience, projects, skills or availability, or email ${EMAIL}.`;
+  if (!q.length) return `Ask me about Adil's experience, projects or skills, or email ${EMAIL}.`;
 
   const scored = ENTRIES.map((e) => {
     const kw = new Set(e.keywords);
@@ -23,7 +23,7 @@ export function localAnswer(question) {
   }).sort((a, b) => b.score - a.score);
 
   if (scored[0].score < 2) {
-    return `I don't have that on Adil's site. You can email him at ${EMAIL}, or ask about his experience, projects, skills or availability.`;
+    return `I don't have that on Adil's site. You can email him at ${EMAIL}, or ask about his experience, projects or skills.`;
   }
   const top = scored[0].e;
   const next = scored[1].score >= scored[0].score * 0.75 && scored[1].score >= 3 ? scored[1].e : null;

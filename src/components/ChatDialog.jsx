@@ -21,7 +21,7 @@ export default function ChatDock() {
 
   return (
     <>
-      <button ref={launcher} type="button" className="launcher" data-hidden={open} onClick={() => setOpen(true)} aria-label="Open chat: ask about Adil" tabIndex={open ? -1 : 0}>
+      <button ref={launcher} type="button" className="launcher" data-hidden={open} onClick={() => setOpen(true)} tabIndex={open ? -1 : 0}>
         <span className="launcher-icon" aria-hidden="true">AI</span>
         <span className="launcher-text">Ask about Adil</span>
       </button>

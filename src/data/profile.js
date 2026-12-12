@@ -9,12 +9,12 @@ export const SUGGESTIONS = [
   "What does Adil do?",
   "Tell me about the Vanforce order and delivery engine",
   "Which technologies does he use?",
-  "Is he open to remote roles?",
+  "Which technologies does Adil use?",
   "How can I contact him?",
 ];
 
 export const GREETING =
-  "Hi, I'm an AI assistant that answers questions about Adil. Ask about his experience, projects, skills or availability.";
+  "Hi, I'm an AI assistant that answers questions about Adil. Ask about his experience, projects or skills.";
 
 // Each entry: id, title, keywords (for the offline matcher) and text (the facts).
 export const ENTRIES = [
@@ -22,13 +22,13 @@ export const ENTRIES = [
     id: "summary",
     title: "Who Adil is",
     keywords: ["who", "adil", "about", "summary", "introduce", "background", "does", "do", "role", "job", "work"],
-    text: "Adil Mubarak is a backend developer based in Kerala, India. He writes Go services at Texol, where he has worked since February 2025, on a distribution platform (Vanforce), an assessment platform (TSEEP) and an AI analytics product called Entaura. He also builds independent projects such as Panel Reader.",
+    text: "Adil Mubarak is a backend developer based in Kerala, India. He writes Go services at Texol, where he has worked since February 2025, on a distribution platform (Vanforce), an assessment platform (TSEEP) and an AI analytics product called Entaura. He also builds independent projects such as Panel Reader in his own time. He cares about backends that stay correct when things go wrong: clear contracts, safe writes and visible failures. Personal interests and hobbies are not listed on his site.",
   },
   {
     id: "availability",
     title: "Availability and location",
     keywords: ["available", "availability", "open", "remote", "international", "hire", "hiring", "relocate", "location", "where", "based", "kerala", "india", "timezone", "visa"],
-    text: "Adil is based in Kerala, India, and is open to remote and international teams. He is looking for a Go or backend role. Notice period, salary expectations and work authorization are not listed on his site, so for those the best route is to email him directly.",
+    text: "Adil is based in Kerala, India. His site does not say anything about job availability, remote work, notice period, salary or work authorization, so for those the best route is to email him directly.",
   },
   {
     id: "contact",

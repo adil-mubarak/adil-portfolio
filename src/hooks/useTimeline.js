@@ -26,7 +26,19 @@ export function useTimeline(duration, hold = 3200) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Each time the scene scrolls into view it starts again from the first step,
+        // so a visitor always sees it from the beginning. Frozen (?t=) and
+        // reduced-motion views keep their frame.
+        if (entry.isIntersecting && frozen.current === null && !reduced.current) {
+          clock.current = 0;
+          setT(0);
+        }
+        setInView(entry.isIntersecting);
+      },
+      { threshold: 0.3 }
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
