@@ -1,159 +1,172 @@
 import React from "react";
-import { seg, easeOut, easeInOut, lerp, along } from "../../anim/helpers";
-import { Layer, Panel, Txt } from "./kit";
+import { seg, easeOut } from "../../anim/helpers";
+import { Check, Layer, Txt } from "./kit";
 
-export const vanDuration = 13400;
+export const vanDuration = 15200;
 export const vanPhases = [
-  { label: "Plan", at: 0, note: "A supervisor assigns a route: customers in visit order." },
-  { label: "Visit", at: 2600, note: "The rep captures each order on the phone. Van stock drops by lot as each one is confirmed." },
-  { label: "Collect", at: 8400, note: "Payments are collected at the door and recorded against the customer." },
-  { label: "Sync", at: 10400, note: "The day syncs to the backend and shows up in the admin portal reports." },
+  { label: "Capture", at: 0, note: "Orders arrive from the admin portal, the sales app and the customer app, and sit as confirmed, waiting for delivery." },
+  { label: "Plan", at: 3200, note: "A delivery run for one route and date takes the orders in stop sequence. Load suggestions are auto-confirmed." },
+  { label: "Dispatch", at: 6800, note: "The run moves Draft, Planned, Ready, Dispatched. Each step locks what can still change." },
+  { label: "Deliver", at: 9000, note: "At each stop the rep delivers in full, cancels the lines that cannot ship, or records a failed delivery." },
+  { label: "Settle", at: 12600, note: "Invoices cover what was actually delivered, payments are collected, and the failed order goes back to pending." },
 ];
 
-const DEPOT = [52, 366];
-const STOPS = [
-  { p: [96, 280], name: "Customer 1", lab: [18, 28, "start"] },
-  { p: [186, 172], name: "Customer 2", lab: [-18, -2, "end"] },
-  { p: [262, 262], name: "Customer 3", lab: [-6, 32, "end"] },
+const ROWS = [
+  { code: "ORD-1041", name: "Corner Mart", lines: "4 lines" },
+  { code: "ORD-1042", name: "Green Grocers", lines: "5 lines" },
+  { code: "ORD-1043", name: "Hilltop Stores", lines: "3 lines" },
 ];
-const ROUTE = [DEPOT, ...STOPS.map((s) => s.p), [306, 100]];
-const ROUTE_SHOWN = [DEPOT, ...STOPS.map((s) => s.p)];
-// Time windows for the truck: [leg start, leg end, dwell end]
-const LEGS = [
-  [2700, 3400, 4600],
-  [4600, 5300, 6500],
-  [6500, 7200, 8300],
-];
-const STOCK = [
-  { sku: "Cola 24pk", lot: "L-2208", levels: [100, 76, 58, 40] },
-  { sku: "Water 12pk", lot: "L-2191", levels: [100, 88, 70, 62] },
-  { sku: "Juice 6pk", lot: "L-2240", levels: [100, 94, 80, 56] },
-];
+const SOURCES = ["Admin portal", "Sales app", "Customer app"];
+const ROW_Y = [84, 166, 248];
+const CONFIRM_AT = [700, 1400, 2100];
+const ASSIGN_AT = [4300, 4800, 5300];
+const OUTCOME_AT = [9600, 10700, 11800];
+const INVOICE_AT = [13000, 13500];
 
-function truckAt(t) {
-  // Returns position along ROUTE_SHOWN as 0..1 progress for the truck.
-  const n = ROUTE_SHOWN.length - 1;
-  if (t < LEGS[0][0]) return 0;
-  for (let i = 0; i < LEGS.length; i += 1) {
-    const [a, b, c] = LEGS[i];
-    if (t < b) return (i + easeInOut(seg(t, a, b))) / n;
-    if (t < c) return (i + 1) / n;
-  }
-  return 1;
+function chip(i, t) {
+  if (i < 2 && t >= INVOICE_AT[i]) return ["INVOICED", "fo"];
+  if (i === 2 && t >= 13000) return ["RESCHEDULED", "fd"];
+  if (t >= OUTCOME_AT[i]) return [["DELIVERED", "PARTIAL · 2 of 5 lines", "FAILED · shop closed"][i], i === 0 ? "fo" : "fh"];
+  if (t >= 8600) return ["OUT FOR DELIVERY", "fk"];
+  if (t >= ASSIGN_AT[i]) return [`ASSIGNED · stop ${i + 1}`, "fk"];
+  if (t >= CONFIRM_AT[i] + 350) return ["CONFIRMED", "fd"];
+  return null;
 }
 
+const FOOT = [
+  [0, "Orders wait as confirmed until they are planned."],
+  [3200, "Assigned orders keep their stop order."],
+  [6800, "Quantities lock once the run is ready."],
+  [9000, "Every outcome updates the order, not just the run."],
+  [12600, "Failed deliveries return to the pending list."],
+];
+
 export default function VanforceScene({ t }) {
-  const draw = easeInOut(seg(t, 300, 1800));
-  const truck = along(ROUTE_SHOWN, truckAt(t));
-  const visited = LEGS.map(([, b]) => t >= b + 100);
-  const orders = visited.filter(Boolean).length;
-  const level = (s) => {
-    // stock level interpolated at each dwell
-    const k = LEGS.map(([, b]) => easeOut(seg(t, b + 150, b + 700)));
-    return s.levels[0] + k.reduce((acc, p, i) => acc + (s.levels[i + 1] - s.levels[i]) * p, 0);
-  };
-  const collected = Math.round(
-    [6200, 4800, 7400].reduce((sum, amt, i) => sum + amt * easeOut(seg(t, 8600 + i * 450, 9000 + i * 450)), 0)
+  const foot = FOOT.reduce((acc, [at, s]) => (t >= at ? s : acc), FOOT[0][1]);
+  const steps = ["Draft", "Planned", "Ready", "Dispatched"];
+  const stepAt = [6900, 7500, 8100, 8700];
+  const completion = Math.round(
+    100 * ((easeOut(seg(t, OUTCOME_AT[0], OUTCOME_AT[0] + 500)) * 1 + easeOut(seg(t, OUTCOME_AT[1], OUTCOME_AT[1] + 500)) * 0.6) / 3)
   );
-  const synced = t > 11900;
 
   return (
     <g>
-      {/* map */}
-      <rect x="24" y="76" width="300" height="324" className="fp sl" strokeWidth="1.5" />
-      {[0, 1, 2, 3, 4, 5].map((i) => <line key={`h${i}`} x1="24" x2="324" y1={106 + i * 52} y2={106 + i * 52} className="sl" strokeWidth="1" opacity="0.45" />)}
-      {[0, 1, 2, 3, 4].map((i) => <line key={`v${i}`} x1={64 + i * 62} x2={64 + i * 62} y1="76" y2="400" className="sl" strokeWidth="1" opacity="0.45" />)}
-
-      <path
-        d={`M${ROUTE_SHOWN.map((p) => p.join(" ")).join(" L")}`}
-        fill="none" className="sh" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
-        pathLength="1" strokeDasharray="1" strokeDashoffset={1 - draw}
-      />
-      <rect x={DEPOT[0] - 9} y={DEPOT[1] - 9} width="18" height="18" className="fk" />
-      <Txt x={DEPOT[0] - 9} y={DEPOT[1] + 30} size="12" cls="fd">Depot</Txt>
-
-      {STOPS.map((s, i) => {
-        const here = visited[i];
-        const pop = easeOut(seg(t, LEGS[i][1] + 100, LEGS[i][1] + 450));
-        const showOrder = t > LEGS[i][1] && t < (i < LEGS.length - 1 ? LEGS[i + 1][0] + 200 : 8400);
+      {/* left column: the three orders, present all the way through */}
+      {ROWS.map((r, i) => {
+        const appear = easeOut(seg(t, CONFIRM_AT[i] - 300, CONFIRM_AT[i] + 250));
+        const c = chip(i, t);
+        const y = ROW_Y[i];
         return (
-          <g key={s.name} opacity={seg(t, 700 + i * 260, 1100 + i * 260)}>
-            <circle cx={s.p[0]} cy={s.p[1]} r="11" className={here ? "fo" : "fp"} stroke={here ? "var(--s-ok)" : "var(--s-dim)"} strokeWidth="2" />
-            <Txt x={s.p[0]} y={s.p[1] + 4} size="11" anchor="middle" cls={here ? "fb" : "fk"} weight={500}>{i + 1}</Txt>
-            <Txt x={s.p[0] + s.lab[0]} y={s.p[1] + s.lab[1]} size="11" cls="fd" anchor={s.lab[2]}>{s.name}</Txt>
-            {showOrder && (
-              <g opacity={pop} transform={`translate(36 ${88 + (1 - pop) * 6})`}>
-                <rect width="136" height="22" className="fo" />
-                <Txt x="68" y="15" size="11" cls="fb" anchor="middle" weight={500}>{`Order · Customer ${i + 1}`}</Txt>
-              </g>
-            )}
+          <g key={r.code} opacity={appear} transform={`translate(${(1 - appear) * -24} 0)`}>
+            <rect x="24" y={y} width="236" height="72" className="fp sl" strokeWidth="1.5" />
+            <Txt x="38" y={y + 22} size="11" cls="fd">{r.code}</Txt>
+            <Txt x="246" y={y + 22} size="11" cls="fd" anchor="end">{r.lines}</Txt>
+            <Txt x="38" y={y + 42} size="14">{r.name}</Txt>
+            {c && <Txt x="38" y={y + 62} size="11" cls={c[1]} weight={500}>{c[0]}</Txt>}
           </g>
         );
       })}
+      <Txt x="24" y="350" size="12" cls="fd">{foot}</Txt>
 
-      {/* truck */}
-      <g transform={`translate(${truck[0]} ${truck[1]})`} opacity={seg(t, 1800, 2200)}>
-        <rect x="-15" y="-10" width="21" height="16" className="fk" />
-        <rect x="8" y="-5" width="10" height="11" className="fk" />
-        <circle cx="-8" cy="8" r="3.4" className="fp" stroke="var(--s-ink)" strokeWidth="2" />
-        <circle cx="11" cy="8" r="3.4" className="fp" stroke="var(--s-ink)" strokeWidth="2" />
-      </g>
-
-      {/* HUD: stock + counters */}
-      <Layer t={t} a={2200} b={10400}>
-        <Panel x={340} y={76} w={156} h={324} />
-        <Txt x="354" y="100" size="12" cls="fd">Van stock</Txt>
-        {STOCK.map((s, i) => {
-          const lv = level(s);
-          const y = 118 + i * 58;
+      {/* right column: what the engine is doing in this phase */}
+      <Layer t={t} a={0} b={3200}>
+        <Txt x="282" y="98" size="12" cls="fd">Where orders come from</Txt>
+        {SOURCES.map((s, i) => {
+          const on = seg(t, CONFIRM_AT[i] - 300, CONFIRM_AT[i] + 100);
           return (
-            <g key={s.sku}>
-              <Txt x="354" y={y + 6} size="12">{s.sku}</Txt>
-              <Txt x="484" y={y + 6} size="11" cls="fd" anchor="end">{s.lot}</Txt>
-              <rect x="354" y={y + 14} width="128" height="8" className="fd2" />
-              <rect x="354" y={y + 14} width={(128 * lv) / 100} height="8" className={lv < 50 ? "fh" : "fo"} />
+            <g key={s} opacity={0.35 + 0.65 * on}>
+              <rect x="282" y={116 + i * 44} width="214" height="34" className="fp sl" strokeWidth="1.5" />
+              <Txt x="296" y={138 + i * 44} size="13">{s}</Txt>
+              <Txt x="482" y={138 + i * 44} size="11" cls="fo" anchor="end" opacity={on}>received</Txt>
             </g>
           );
         })}
-        <line x1="354" x2="482" y1="296" y2="296" className="sl" strokeWidth="1.5" />
-        <Txt x="354" y="320" size="12" cls="fd">Orders</Txt>
-        <Txt x="482" y="322" size="26" anchor="end" weight={500}>{orders}</Txt>
-        <Txt x="354" y="352" size="12" cls="fd">Collected</Txt>
-        <Txt x="482" y="386" size="26" anchor="end" weight={500} cls={t > 8600 ? "fo" : "fd"}>{collected.toLocaleString("en-US")}</Txt>
+        <Txt x="282" y="272" size="12" cls="fd">Codes and permissions are</Txt>
+        <Txt x="282" y="290" size="12" cls="fd">generated server-side.</Txt>
       </Layer>
 
-      {/* receipts during collect */}
-      <Layer t={t} a={8400} b={10400}>
-        {[0, 1, 2].map((i) => {
-          const p = easeOut(seg(t, 8600 + i * 450, 9000 + i * 450));
+      <Layer t={t} a={3200} b={6800}>
+        <rect x="282" y="84" width="214" height="236" className="fp sl" strokeWidth="1.5" />
+        <Txt x="296" y="108" size="12" cls="fd">Delivery run</Txt>
+        <Txt x="296" y="134" size="15">Route 4 · Tuesday</Txt>
+        <line x1="296" x2="482" y1="152" y2="152" className="sl" strokeWidth="1.5" />
+        {ROWS.map((r, i) => {
+          const p = easeOut(seg(t, ASSIGN_AT[i] - 200, ASSIGN_AT[i] + 250));
           return (
-            <g key={i} opacity={p} transform={`translate(36 ${88 + i * 24 + (1 - p) * 6})`}>
-              <rect width="136" height="20" className="fh" />
-              <Txt x="68" y="14" size="11" cls="fb" anchor="middle" weight={500}>{`Paid · Customer ${i + 1}`}</Txt>
+            <g key={r.code} opacity={p} transform={`translate(0 ${(1 - p) * 8})`}>
+              <circle cx="304" cy={178 + i * 30} r="10" className="fh" />
+              <Txt x="304" y={182 + i * 30} size="11" cls="fb" anchor="middle" weight={500}>{i + 1}</Txt>
+              <Txt x="324" y={182 + i * 30} size="13">{r.name}</Txt>
             </g>
           );
         })}
+        <g opacity={seg(t, 5700, 6000)}>
+          <Check x={303} y={278} progress={seg(t, 5700, 6000)} />
+          <Txt x="320" y="283" size="12" cls="fo">Load auto-confirmed</Txt>
+        </g>
       </Layer>
 
-      {/* sync */}
-      <Layer t={t} a={10400}>
-        <Panel x={340} y={76} w={156} h={324} strokeCls={synced ? "so" : "sl"} />
-        <Txt x="354" y="100" size="12" cls="fd">Admin portal</Txt>
-        <Txt x="354" y="126" size="14" cls={synced ? "fo" : "fh"} weight={500}>{synced ? "✓ Synced" : `Syncing ${orders} orders`}</Txt>
-        {[0, 1, 2, 3].map((i) => {
-          const h = [88, 62, 104, 48][i] * easeOut(seg(t, 11900 + i * 140, 12600 + i * 140));
-          return <rect key={i} x={356 + i * 32} y={340 - h} width="22" height={h} className={i === 2 ? "fh" : "fd2"} />;
+      <Layer t={t} a={6800} b={9000}>
+        <Txt x="282" y="98" size="12" cls="fd">Run status</Txt>
+        {steps.map((s, i) => {
+          const on = t >= stepAt[i];
+          const y = 124 + i * 48;
+          return (
+            <g key={s}>
+              {i > 0 && <line x1="298" x2="298" y1={y - 38} y2={y - 8} className={on ? "sh" : "sl"} strokeWidth="2" />}
+              <circle cx="298" cy={y} r="8" className={on ? "fh" : "fp"} stroke="var(--s-line)" strokeWidth="1.5" />
+              <Txt x="320" y={y + 5} size="14" cls={on ? "fk" : "fd"}>{s}</Txt>
+            </g>
+          );
         })}
-        <line x1="354" x2="482" y1="340" y2="340" className="sl" strokeWidth="1.5" />
-        <Txt x="354" y="366" size="12" cls="fd">Sales by customer</Txt>
-        <Txt x="354" y="388" size="12" cls="fd" opacity={seg(t, 12300, 12700)}>Collections · stock</Txt>
-        {[0, 1, 2, 3, 4].map((k) => {
-          const p = (t * 0.0007 + k * 0.2) % 1;
-          const from = truck;
-          const x = lerp(from[0], 340, p);
-          const y = lerp(from[1], 110, p);
-          return <rect key={k} x={x - 4} y={y - 4} width="8" height="8" className="fh" opacity={(synced ? 0 : Math.sin(p * Math.PI)) * seg(t, 10500, 10800)} />;
+        <Txt x="496" y="221" size="11" cls="fd" anchor="end" opacity={seg(t, 8100, 8400)}>stock set aside</Txt>
+      </Layer>
+
+      <Layer t={t} a={9000} b={12600}>
+        <Txt x="282" y="98" size="12" cls="fd">At the door</Txt>
+        {[
+          ["Stop 1", "Delivered in full", "fo"],
+          ["Stop 2", "3 lines cancelled", "fh"],
+          ["Stop 3", "Failed, reason saved", "fh"],
+        ].map(([a, b, cls], i) => {
+          const p = easeOut(seg(t, OUTCOME_AT[i], OUTCOME_AT[i] + 350));
+          return (
+            <g key={a} opacity={p} transform={`translate(0 ${(1 - p) * 8})`}>
+              <rect x="282" y={112 + i * 50} width="214" height="42" className="fp sl" strokeWidth="1.5" />
+              <Txt x="296" y={130 + i * 50} size="11" cls="fd">{a}</Txt>
+              <Txt x="296" y={146 + i * 50} size="13" cls={cls}>{b}</Txt>
+            </g>
+          );
         })}
+        <Txt x="282" y="284" size="12" cls="fd">Run completion</Txt>
+        <Txt x="496" y="284" size="12" anchor="end">{completion}%</Txt>
+        <rect x="282" y="294" width="214" height="8" className="fd2" />
+        <rect x="282" y="294" width={(214 * completion) / 100} height="8" className="fo" />
+      </Layer>
+
+      <Layer t={t} a={12600}>
+        <Txt x="282" y="98" size="12" cls="fd">Invoices</Txt>
+        {[
+          ["INV-2207", "6,200", INVOICE_AT[0]],
+          ["INV-2208", "3,100", INVOICE_AT[1]],
+        ].map(([n, amt, at], i) => {
+          const p = easeOut(seg(t, at, at + 350));
+          return (
+            <g key={n} opacity={p} transform={`translate(0 ${(1 - p) * 8})`}>
+              <rect x="282" y={112 + i * 46} width="214" height="38" className="fp sl" strokeWidth="1.5" />
+              <Txt x="296" y={136 + i * 46} size="13">{n}</Txt>
+              <Txt x="482" y={136 + i * 46} size="13" cls="fo" anchor="end">{amt}</Txt>
+            </g>
+          );
+        })}
+        <g opacity={seg(t, 13900, 14200)}>
+          <Txt x="282" y="224" size="12" cls="fd">Collected</Txt>
+          <Txt x="496" y="226" size="20" anchor="end" weight={500} cls="fo">9,300</Txt>
+        </g>
+        <g opacity={seg(t, 14400, 14700)}>
+          <Check x={290} y={276} progress={seg(t, 14400, 14700)} />
+          <Txt x="308" y="281" size="12" cls="fo">Synced to admin reports</Txt>
+        </g>
       </Layer>
     </g>
   );
