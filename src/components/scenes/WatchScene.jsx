@@ -74,8 +74,8 @@ export default function WatchScene({ t }) {
             <Txt x="150" y={212 + i * 34} size="14">{v}</Txt>
             {tick && (
               <g opacity={seg(t, at + 250, at + 450)}>
-                <Check x={400} y={208 + i * 34} progress={seg(t, at + 250, at + 500)} />
-                <Txt x="416" y={212 + i * 34} size="12" cls="fo">metric exists</Txt>
+                <Check x={344} y={208 + i * 34} progress={seg(t, at + 250, at + 500)} />
+                <Txt x="362" y={212 + i * 34} size="12" cls="fo">metric exists</Txt>
               </g>
             )}
           </g>
@@ -128,7 +128,7 @@ export default function WatchScene({ t }) {
             <circle cx={crossPt[0]} cy={crossPt[1]} r="5" className="fh" opacity={breach} />
           </g>
         )}
-        <Txt x={lastPt ? Math.min(lastPt[0] + 10, 440) : 0} y={lastPt ? lastPt[1] - 12 : 0} size="14" cls={move > CROSS ? "fh" : "fk"} weight={500}>{value.toFixed(1)}%</Txt>
+        <Txt x={X1} y="86" size="14" anchor="end" cls={move > CROSS ? "fh" : "fk"} weight={500}>{`now ${value.toFixed(1)}%`}</Txt>
       </Layer>
 
       {/* 4 Explain */}

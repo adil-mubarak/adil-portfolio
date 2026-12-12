@@ -183,7 +183,7 @@ export default function TseepScene({ t }) {
         </g>
         <g opacity={seg(t, 12300, 12600)}>
           <rect x="344" y="96" width="152" height="86" className="fp sl" strokeWidth="1.5" />
-          <Txt x="358" y="120" size="12" cls="fd">Organization credits</Txt>
+          <Txt x="358" y="120" size="12" cls="fd">Org credits</Txt>
           <Txt x="358" y="160" size="34" weight={500}>{credits}</Txt>
           <Txt x="486" y="160" size="13" cls="fh" anchor="end" opacity={seg(t, 12700, 12900)}>−1</Txt>
         </g>
