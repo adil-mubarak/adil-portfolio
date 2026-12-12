@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useActiveSection } from "../hooks/useReveal";
+import { useChat } from "../hooks/useChat";
 
 const NAV_LINKS = [
   ["Work", "work"],
@@ -15,6 +16,7 @@ export default function Navbar() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(SECTION_IDS);
+  const { openAsk } = useChat();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -49,6 +51,7 @@ export default function Navbar() {
         </div>
 
         <div className="nav-actions">
+          <button className="nav-ask" type="button" onClick={openAsk}>Ask AI</button>
           <button className="text-button" type="button" onClick={toggleTheme} aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
             {isDark ? "Light" : "Dark"}
           </button>

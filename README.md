@@ -25,3 +25,14 @@ A scene is a function of time: `Scene({ t })` returns SVG, and `Stage` supplies 
 Define `phases = [{ label, at, note }]` (the rail and caption come from these) and a `duration`.
 Wrap each phase's drawing in `<Layer a b>` and drive motion with `seg(t, start, end)`.
 Use made-up data only. Add `?t=6500` to any URL to freeze every scene at 6.5 seconds when reviewing.
+
+## The "Ask about Adil" assistant
+
+A chat widget (bottom-right, plus "Ask AI" in the header and the hero chips) that answers from `src/data/profile.js` only, through `api/chat.js` and OpenRouter free models.
+
+- `api/chat.js`: Vercel serverless function. `src/data/profile.js` holds the public facts it may use; edit that file to change what it knows.
+- `src/lib/localAnswer.js`: offline keyword fallback, used when the live assistant is unavailable (the chat says so).
+- Set `OPENROUTER_API_KEY` in Vercel (Project Settings, Environment Variables) and, for local work, in `.env` (ignored by git; see `.env.example`). Optional: `OPENROUTER_MODEL` (default `openrouter/free`), `OPENROUTER_FALLBACKS`, `ALLOWED_ORIGINS`.
+- `npm run dev` and `npm run preview` serve `/api/chat` through `vite.config.js`, so the real model is used locally.
+
+Free models are rate limited, slower and less reliable than paid ones, and free-tier prompts may be logged by the provider (the profile is public information only). The function caps messages (12 of 500 characters), accepts same-origin requests only and rate-limits per IP, best effort.

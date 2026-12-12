@@ -10,11 +10,14 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { useReveal } from "./hooks/useReveal";
 import ScrollProgress from "./components/ScrollProgress";
+import ChatDock from "./components/ChatDialog";
+import { ChatProvider } from "./hooks/useChat";
 
 function App() {
   useReveal();
 
   return (
+    <ChatProvider>
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <ScrollProgress />
@@ -29,7 +32,9 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <ChatDock />
     </div>
+    </ChatProvider>
   );
 }
 
