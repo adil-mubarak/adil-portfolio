@@ -2,7 +2,6 @@ import React from "react";
 import Reveal from "./Reveal";
 
 const repos = [
-  ["panel-reader-backend", "A pipeline that imports comics, manga and PDFs, finds the panels, lets a person review them, and exports structured output. Go, SQLite, React, a Python AI service and Docker Compose."],
   ["Discount_Engine", "A small Go service that picks the best fixed or percentage discount for an order. Rule evaluation is kept apart from HTTP and covered by unit tests."],
   ["grpc-demo", "A learning project that walks through unary, server-streaming, client-streaming and bidirectional gRPC."],
 ];
@@ -12,8 +11,8 @@ export default function OtherWork() {
     <section className="section" id="other" aria-labelledby="other-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="other-title">Open source</h2>
-          <p>Things I built on my own time. The code is public.</p>
+          <h2 id="other-title">Also on GitHub</h2>
+          <p>Smaller things I built on my own time. The code is public.</p>
         </Reveal>
         <ul className="repos">
           {repos.map(([name, text], index) => (

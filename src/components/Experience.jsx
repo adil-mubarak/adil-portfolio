@@ -25,8 +25,7 @@ export default function Experience() {
           </div>
           <div className="job-main">
             <p className="job-lede">
-              Working across Entaura, Vanforce and TSEEP: Go backends for two SaaS products and
-              a Python and React analytics platform that uses LLMs.
+              Go backends for two SaaS products, plus an LLM-backed analytics platform in Python and React.
             </p>
             <dl className="job-points">
               {points.map(([term, text]) => (
