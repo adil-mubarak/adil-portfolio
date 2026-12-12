@@ -32,6 +32,7 @@ export function useActiveSection(ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= 140) current = id;
       });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = ids[ids.length - 1];
       setActive(current);
     };
     onScroll();

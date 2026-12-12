@@ -12,9 +12,9 @@ export const vanPhases = [
 
 const DEPOT = [52, 366];
 const STOPS = [
-  { p: [96, 280], name: "Customer 1" },
-  { p: [186, 172], name: "Customer 2" },
-  { p: [262, 262], name: "Customer 3" },
+  { p: [96, 280], name: "Customer 1", lab: [18, 28, "start"] },
+  { p: [186, 172], name: "Customer 2", lab: [-18, -2, "end"] },
+  { p: [262, 262], name: "Customer 3", lab: [-6, 32, "end"] },
 ];
 const ROUTE = [DEPOT, ...STOPS.map((s) => s.p), [306, 100]];
 const ROUTE_SHOWN = [DEPOT, ...STOPS.map((s) => s.p)];
@@ -70,7 +70,7 @@ export default function VanforceScene({ t }) {
         pathLength="1" strokeDasharray="1" strokeDashoffset={1 - draw}
       />
       <rect x={DEPOT[0] - 9} y={DEPOT[1] - 9} width="18" height="18" className="fk" />
-      <Txt x={DEPOT[0] + 16} y={DEPOT[1] + 5} size="12" cls="fd">Depot</Txt>
+      <Txt x={DEPOT[0] - 9} y={DEPOT[1] + 30} size="12" cls="fd">Depot</Txt>
 
       {STOPS.map((s, i) => {
         const here = visited[i];
@@ -80,11 +80,11 @@ export default function VanforceScene({ t }) {
           <g key={s.name} opacity={seg(t, 700 + i * 260, 1100 + i * 260)}>
             <circle cx={s.p[0]} cy={s.p[1]} r="11" className={here ? "fo" : "fp"} stroke={here ? "var(--s-ok)" : "var(--s-dim)"} strokeWidth="2" />
             <Txt x={s.p[0]} y={s.p[1] + 4} size="11" anchor="middle" cls={here ? "fb" : "fk"} weight={500}>{i + 1}</Txt>
-            <Txt x={s.p[0] + (s.p[0] > 220 ? -18 : 18)} y={s.p[1] + 28} size="11" cls="fd" anchor={s.p[0] > 220 ? "end" : "start"}>{s.name}</Txt>
+            <Txt x={s.p[0] + s.lab[0]} y={s.p[1] + s.lab[1]} size="11" cls="fd" anchor={s.lab[2]}>{s.name}</Txt>
             {showOrder && (
-              <g opacity={pop} transform={`translate(${s.p[0] > 220 ? s.p[0] - 128 : s.p[0] + 16} ${s.p[1] - 40 + (1 - pop) * 8})`}>
-                <rect width="112" height="24" className="fo" />
-                <Txt x="56" y="16" size="11" cls="fb" anchor="middle" weight={500}>order confirmed</Txt>
+              <g opacity={pop} transform={`translate(36 ${88 + (1 - pop) * 6})`}>
+                <rect width="136" height="22" className="fo" />
+                <Txt x="68" y="15" size="11" cls="fb" anchor="middle" weight={500}>{`Order · Customer ${i + 1}`}</Txt>
               </g>
             )}
           </g>
@@ -127,9 +127,9 @@ export default function VanforceScene({ t }) {
         {[0, 1, 2].map((i) => {
           const p = easeOut(seg(t, 8600 + i * 450, 9000 + i * 450));
           return (
-            <g key={i} opacity={p} transform={`translate(${STOPS[i].p[0] > 220 ? STOPS[i].p[0] - 128 : STOPS[i].p[0] + 16} ${STOPS[i].p[1] - 40 + (1 - p) * 8})`}>
-              <rect width="112" height="24" className="fh" />
-              <Txt x="56" y="16" size="11" cls="fb" anchor="middle" weight={500}>paid · receipt</Txt>
+            <g key={i} opacity={p} transform={`translate(36 ${88 + i * 24 + (1 - p) * 6})`}>
+              <rect width="136" height="20" className="fh" />
+              <Txt x="68" y="14" size="11" cls="fb" anchor="middle" weight={500}>{`Paid · Customer ${i + 1}`}</Txt>
             </g>
           );
         })}
@@ -146,7 +146,7 @@ export default function VanforceScene({ t }) {
         })}
         <line x1="354" x2="482" y1="340" y2="340" className="sl" strokeWidth="1.5" />
         <Txt x="354" y="366" size="12" cls="fd">Sales by customer</Txt>
-        <Txt x="354" y="388" size="12" cls="fd" opacity={seg(t, 12300, 12700)}>Collections · stock · orders</Txt>
+        <Txt x="354" y="388" size="12" cls="fd" opacity={seg(t, 12300, 12700)}>Collections · stock</Txt>
         {[0, 1, 2, 3, 4].map((k) => {
           const p = (t * 0.0007 + k * 0.2) % 1;
           const from = truck;
