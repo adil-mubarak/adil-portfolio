@@ -3,6 +3,7 @@ import { useActiveSection } from "../hooks/useReveal";
 import { useChat } from "../hooks/useChat";
 
 const NAV_LINKS = [
+  ["About", "about"],
   ["Work", "work"],
   ["Experience", "experience"],
   ["Skills", "skills"],

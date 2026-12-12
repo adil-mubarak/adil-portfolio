@@ -1,8 +1,8 @@
 import React from "react";
-import RequestLog from "./RequestLog";
+import ProfileCard from "./ProfileCard";
 import { useChat } from "../hooks/useChat";
 
-const ASK = ["What does Adil do?", "Tell me about the Vanforce order and delivery engine", "Is he open to remote roles?"];
+const ASK = ["What does Adil do?", "Tell me about the Vanforce order and delivery engine", "Which technologies does Adil use?"];
 
 export default function Hero() {
   const { askAbout, openAsk } = useChat();
@@ -11,17 +11,17 @@ export default function Hero() {
       <div className="wrap">
         <p className="hero-kicker">Adil Mubarak · Backend developer · Kerala, India</p>
         <h1 id="hero-title">
-          Here&apos;s how the software I build <span className="mark">works.</span>
+          Hi, I&apos;m Adil. I build <span className="mark">backends in Go.</span>
         </h1>
         <div className="hero-row">
           <div className="hero-copy">
             <p className="lede">
-              I write Go at Texol, on a distribution platform (orders, deliveries and field sales), an assessment
-              platform, and on an AI analytics product called Entaura. Six systems below, each
-              explained as a short animation.
+              I&apos;m a backend developer from Kerala, India, writing Go at Texol on a distribution platform, an
+              assessment platform and an AI analytics product. Below, six of the systems I&apos;ve worked on each
+              play as a short animation.
             </p>
             <p className="hero-links">
-              <a className="btn" href="#work">See how they work ↓</a>
+              <a className="btn" href="#work">See my work ↓</a>
               <button type="button" className="hero-ask" onClick={openAsk}>Ask my AI ↗</button>
               <a href="/cv.pdf" download>CV</a>
               <a href="https://github.com/adil-mubarak" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -33,9 +33,8 @@ export default function Hero() {
                 {ASK.map((q) => <li key={q}><button type="button" onClick={() => askAbout(q)}>{q}</button></li>)}
               </ul>
             </div>
-            <p className="hero-status"><span className="dot" aria-hidden="true" /> Open to remote and international teams</p>
           </div>
-          <RequestLog />
+          <ProfileCard />
         </div>
       </div>
     </section>
