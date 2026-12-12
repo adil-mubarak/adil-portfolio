@@ -21,6 +21,13 @@ export default function Work() {
           </p>
         </Reveal>
 
+        <nav className="jump" aria-label="Jump to a project">
+          <span>Jump to</span>
+          {[["insight", "Insight"], ["ask", "Ask"], ["watch", "Watch"], ["vanforce", "Vanforce"], ["tseep", "TSEEP"], ["panel-reader", "Panel Reader"]].map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{label}</a>
+          ))}
+        </nav>
+
         <Reveal className="family">
           <h3>Entaura</h3>
           <p>One platform, three services that share sign-in, organizations and AI-provider settings.</p>
@@ -88,17 +95,18 @@ export default function Work() {
           id="vanforce"
           kind="Texol · route-to-market platform"
           name="Vanforce"
-          tagline="The platform behind a field-sales day."
-          intro="Vanforce is for companies that sell and distribute from vans: customers, routes, visits, orders, stock, collections, targets and reporting. It spans a mobile app, an admin portal and a Go backend that keeps every company's data separate."
+          tagline="From a customer's order to a delivered, invoiced stop."
+          intro="Vanforce runs a distributor's field operation: customers, routes, orders, stock, deliveries, collections, targets and reporting. It is a mobile app, an admin portal and a Go backend that keeps each company's data separate."
           built={[
-            "Purchasing end to end: purchase orders, goods receipts that stay editable as drafts, purchase returns and supplier payment reversals.",
-            "Warehouse lots and batch tracking, and the latest purchase price per product.",
-            "Backend for the central console: durable command execution, scoped role permissions with an organization-level ceiling, and a tool that inventories every tenant API route.",
-            "Schedulers and notifications: attendance auto punch-out, registration reminders, support-ticket alerts and subscription trials.",
+            "The order and delivery engine: orders from the admin portal, sales app and customer app, delivery runs with stop sequencing, assign and unassign, and a Draft, Planned, Ready, Dispatched lifecycle.",
+            "Delivery outcomes: complete, cancel the remaining lines, or record a failed delivery with a reason. Invoices follow what was delivered, and voids keep totals correct.",
+            "Distributor orders: management, bulk updates that reject voided orders, and order reports grouped by customer. Sales invoices render as multi-language PDFs and go out over WhatsApp.",
+            "Planning and reporting: load and sales suggestions from recent sales, sales target plans with import, export and auto-split, and order, delivery-run and salesman reports.",
+            "Purchasing end to end, warehouse lots and batch tracking, and the central console backend with scoped permissions and durable command execution.",
           ]}
           stack="Go, MySQL, Redis, Goose migrations, Docker, React admin portal"
         >
-          <Stage title="Vanforce" description="A route is planned, a rep visits customers capturing orders while van stock drops, payments are collected, and the day syncs to the admin portal." duration={vanDuration} phases={vanPhases}>
+          <Stage title="Vanforce" description="Orders are captured, assigned to a delivery run, dispatched, delivered in full, partly or not at all, then invoiced and collected." duration={vanDuration} phases={vanPhases}>
             {(t) => <VanforceScene t={t} />}
           </Stage>
         </CaseStudy>

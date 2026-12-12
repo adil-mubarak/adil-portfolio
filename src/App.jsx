@@ -9,6 +9,7 @@ import OtherWork from "./components/OtherWork";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { useReveal } from "./hooks/useReveal";
+import ScrollProgress from "./components/ScrollProgress";
 
 function App() {
   useReveal();
@@ -16,6 +17,7 @@ function App() {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <ScrollProgress />
       <Navbar />
       <main id="main-content">
         <Hero />

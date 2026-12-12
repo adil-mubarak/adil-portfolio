@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="hero-row">
           <div className="hero-copy">
             <p className="lede">
-              I write Go at Texol, on the products behind a field-sales team and an assessment
+              I write Go at Texol, on a distribution platform (orders, deliveries and field sales), an assessment
               platform, and on an AI analytics product called Entaura. Six systems below, each
               explained as a short animation.
             </p>

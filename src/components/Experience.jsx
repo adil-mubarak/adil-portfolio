@@ -2,11 +2,11 @@ import React from "react";
 import Reveal from "./Reveal";
 
 const points = [
-  ["Go services", "Layered REST APIs with repository and service boundaries, used across Vanforce and TSEEP."],
+  ["Go services", "Layered REST APIs with repository and service boundaries across Vanforce and TSEEP, including Vanforce's order and delivery engine."],
   ["Data you can trust", "Reusable MySQL queries, migrations, transactions, and rules like overlap validation and parent-child limits."],
   ["Tenant safety", "Organization boundaries, scoped role permissions and access checks that fail closed."],
   ["Money and integrations", "Payment webhooks, referrals, exports, and external HTTP and JSON services with timeouts and retries."],
-  ["Background work", "Schedulers for reminders, attendance and renewals, plus Redis caching and rate limiting."],
+  ["Background work", "Schedulers for reminders, attendance and renewals, load and sales suggestions, plus Redis caching and rate limiting."],
   ["Entaura", "Access control, monitor creation, and the Ask and Watch integrations in an LLM-backed analytics product."],
 ];
 
