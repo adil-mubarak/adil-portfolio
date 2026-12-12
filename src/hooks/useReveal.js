@@ -27,11 +27,10 @@ export function useActiveSection(ids) {
   const [active, setActive] = useState("");
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY + 140;
       let current = "";
       ids.forEach((id) => {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
       });
       setActive(current);
     };
