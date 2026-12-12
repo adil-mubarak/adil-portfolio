@@ -1,37 +1,41 @@
 import React from "react";
+import Reveal from "./Reveal";
 
-const responsibilities = [
-  "Develop and maintain Go REST APIs with layered repository and service architecture.",
-  "Build reporting, KPI, filtering, pagination, comparison, drill-down, and inventory workflows.",
-  "Implement target planning rules with overlap validation, parent-child limits, and transactions.",
-  "Work with MySQL datasets through reusable queries, migrations, and SQL optimization.",
-  "Build authentication, export pipelines, payment webhooks, and external service integrations.",
-  "Improve reliability with validation, structured errors, timeouts, retries, and Redis caching.",
+const points = [
+  ["Go services", "Layered REST APIs with repository and service boundaries, used across Vanforce and TSEEP."],
+  ["Data you can trust", "Reusable MySQL queries, migrations, transactions, and rules like overlap validation and parent-child limits."],
+  ["Tenant safety", "Organization boundaries, scoped role permissions and access checks that fail closed."],
+  ["Money and integrations", "Payment webhooks, referrals, exports, and external HTTP and JSON services with timeouts and retries."],
+  ["Background work", "Schedulers for reminders, attendance and renewals, plus Redis caching and rate limiting."],
+  ["Entaura", "Access control, monitor creation, and the Ask and Watch integrations in an LLM-backed analytics product."],
 ];
 
 export default function Experience() {
   return (
-    <section className="section-frame" id="experience" aria-labelledby="experience-title">
-      <div className="section-heading split-heading">
-        <div>
-          <p className="section-kicker">02 / Experience</p>
-          <h2 id="experience-title">Professional experience</h2>
-        </div>
-        <p className="section-note">Selected responsibilities, written at a public level.</p>
-      </div>
-      <article className="experience-card">
-        <div className="experience-meta">
-          <div>
-            <p className="card-kicker">Texol</p>
+    <section className="section" id="experience" aria-labelledby="experience-title">
+      <div className="wrap">
+        <Reveal className="section-head">
+          <h2 id="experience-title">Experience</h2>
+        </Reveal>
+        <Reveal className="job">
+          <div className="job-side">
             <h3>Backend Developer</h3>
+            <p>Texol</p>
+            <time dateTime="2025-02">February 2025 to present</time>
           </div>
-          <time dateTime="2025-02">February 2025 — Present</time>
-        </div>
-        <p className="experience-summary">Working on Vanforce, a sales force automation and distribution management platform, and TSEEP, a multi-tenant educational assessment and intelligence platform.</p>
-        <ul className="responsibility-list">
-          {responsibilities.map((item) => <li key={item}>{item}</li>)}
-        </ul>
-      </article>
+          <div className="job-main">
+            <p className="job-lede">
+              Working across Entaura, Vanforce and TSEEP: Go backends for two SaaS products and
+              a Python and React analytics platform that uses LLMs.
+            </p>
+            <dl className="job-points">
+              {points.map(([term, text]) => (
+                <div key={term}><dt>{term}</dt><dd>{text}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

@@ -1,23 +1,34 @@
 import React, { useEffect, useState } from "react";
+import { useActiveSection } from "../hooks/useReveal";
 
 const NAV_LINKS = [
-  ["About", "#about"],
-  ["Experience", "#experience"],
-  ["Projects", "#projects"],
-  ["Approach", "#approach"],
-  ["GitHub", "#github"],
-  ["Contact", "#contact"],
+  ["Work", "work"],
+  ["Experience", "experience"],
+  ["Skills", "skills"],
+  ["Approach", "approach"],
+  ["Contact", "contact"],
 ];
+const SECTION_IDS = NAV_LINKS.map(([, id]) => id);
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const [scrolled, setScrolled] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
-    const closeMenu = () => setIsOpen(false);
-    window.addEventListener("hashchange", closeMenu);
-    return () => window.removeEventListener("hashchange", closeMenu);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => event.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   const toggleTheme = () => {
     const nextIsDark = !document.documentElement.classList.contains("dark");
@@ -27,32 +38,28 @@ export default function Navbar() {
   };
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav className="nav-wrap" aria-label="Primary navigation">
-        <a className="brand" href="#top" aria-label="Adil Mubarak home">
-          <span className="brand-mark" aria-hidden="true">AM</span>
-          <span>Adil Mubarak</span>
-        </a>
+        <a className="brand" href="#top" aria-label="Adil Mubarak, back to top">Adil Mubarak</a>
 
-        <div className={`nav-links ${isOpen ? "is-open" : ""}`}>
-          {NAV_LINKS.map(([label, href]) => (
-            <a key={href} href={href}>{label}</a>
+        <div className="nav-links">
+          {NAV_LINKS.map(([label, id]) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>{label}</a>
           ))}
         </div>
 
         <div className="nav-actions">
-          <button className="icon-button" type="button" onClick={toggleTheme} aria-label={isDark ? "Use light theme" : "Use dark theme"}>
-            <span aria-hidden="true">{isDark ? "☼" : "◐"}</span>
+          <button className="text-button" type="button" onClick={toggleTheme} aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}>
+            {isDark ? "Light" : "Dark"}
           </button>
-          <a className="nav-cta" href="#contact">Let&apos;s talk</a>
-          <button className="menu-button" type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-controls="mobile-navigation" aria-label={isOpen ? "Close menu" : "Open menu"}>
-            <span aria-hidden="true">{isOpen ? "×" : "☰"}</span>
+          <button className="text-button menu-button" type="button" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-controls="mobile-navigation">
+            {isOpen ? "Close" : "Menu"}
           </button>
         </div>
       </nav>
-      <div id="mobile-navigation" className="mobile-nav" data-open={isOpen}>
-        {NAV_LINKS.map(([label, href]) => (
-          <a key={href} href={href} onClick={() => setIsOpen(false)}>{label}</a>
+      <div id="mobile-navigation" className="mobile-nav" hidden={!isOpen}>
+        {NAV_LINKS.map(([label, id]) => (
+          <a key={id} href={`#${id}`} onClick={() => setIsOpen(false)}>{label}</a>
         ))}
       </div>
     </header>
