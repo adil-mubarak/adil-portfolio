@@ -1,31 +1,32 @@
 /* ==========================================================================
-   Direction: a bottle-green control room. Mint-grey ground, deep green ink,
-   one hot pink. Display type is a condensed grotesque; every animation lives
+   Direction: a control room on paper. Bone ground, ink-black type,
+   vermilion and cobalt on bone. Display type is a condensed grotesque; every animation lives
    on a dark "screen". Boldness is spent on the screens and the headline.
    ========================================================================== */
 :root {
   color-scheme: light;
-  --ground: #e3ebe5;
-  --surface: #f1f6f2;
-  --ink: #0a2b25;
-  --muted: #3e5c54;
-  --faint: #6b887f;
-  --line: #bccdc3;
-  --hot: #d6165f;
+  --ground: #ecebe6;
+  --surface: #f6f5f1;
+  --ink: #12131a;
+  --muted: #4a4c58;
+  --faint: #5c5e6b;
+  --line: #cfcdc5;
+  --hot: #d93a14;
   --on-hot: #ffffff;
-  --block-bg: #0a2b25;
-  --block-ink: #dcefe6;
-  --block-hot: #ff5c93;
+  --blue: #2a3df0;
+  --block-bg: #2336e0;
+  --block-ink: #f1f2ff;
+  --block-hot: #f1f2ff;
 
   /* the screens are dark in both themes */
-  --s-bg: #061d19;
-  --s-panel: #0b2c26;
-  --s-line: #1e4f45;
-  --s-dim: #5f8f81;
-  --s-ink: #d7efe4;
-  --s-hot: #ff5c93;
-  --s-ok: #76e2b0;
-  --s-art: #2b6b5c;
+  --s-bg: #0b0d15;
+  --s-panel: #141825;
+  --s-line: #272c42;
+  --s-dim: #8b91ad;
+  --s-ink: #eceefb;
+  --s-hot: #ff6a45;
+  --s-ok: #6fe3b4;
+  --s-art: #4452c9;
 
   --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -41,17 +42,17 @@
 
 html.dark {
   color-scheme: dark;
-  --ground: #06201b;
-  --surface: #0a2a24;
-  --ink: #dcefe6;
-  --muted: #98bdb0;
-  --faint: #5e8579;
-  --line: #1c4a41;
-  --hot: #ff5c93;
-  --on-hot: #06201b;
-  --block-bg: #0d3029;
-  --block-ink: #dcefe6;
-  --s-bg: #04150f;
+  --ground: #0d0f17;
+  --surface: #141825;
+  --ink: #eceefb;
+  --muted: #a3a8c2;
+  --faint: #7a80a0;
+  --line: #272c42;
+  --hot: #ff6a45;
+  --on-hot: #0d0f17;
+  --blue: #6f80ff;
+  --block-bg: #1a26b8;
+  --s-bg: #080a11;
 }
 
 /* ==========================================================================
@@ -166,7 +167,7 @@ button { border: 0; background: none; color: inherit; cursor: pointer; padding: 
 /* ==========================================================================
    Animation screens
    ========================================================================== */
-.stage { background: var(--s-bg); border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--hot); color: var(--s-ink); }
+.stage { background: var(--s-bg); border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--blue); color: var(--s-ink); }
 html.dark .stage { border-color: var(--s-line); }
 .stage-svg { display: block; width: 100%; height: auto; }
 .s-bg { fill: var(--s-bg); }
@@ -174,12 +175,12 @@ html.dark .stage { border-color: var(--s-line); }
 .t { font-family: var(--mono); }
 .fk { fill: var(--s-ink); } .fd { fill: var(--s-dim); } .fd2 { fill: var(--s-line); }
 .fh { fill: var(--s-hot); } .fo { fill: var(--s-ok); } .fb { fill: var(--s-bg); } .fp { fill: var(--s-panel); }
-.fd2b { fill: #b3d2c4; }
+.fd2b { fill: #b8c0ee; }
 .sk { stroke: var(--s-ink); } .sd { stroke: var(--s-dim); } .sl { stroke: var(--s-line); }
-.sh { stroke: var(--s-hot); } .so { stroke: var(--s-ok); } .sdb { stroke: #9bbfb0; } .sob { stroke: #1d7a55; }
+.sh { stroke: var(--s-hot); } .so { stroke: var(--s-ok); } .sdb { stroke: #9aa3d6; } .sob { stroke: #1d7a55; }
 .bubble { fill: color-mix(in srgb, var(--s-hot) 16%, transparent); stroke: var(--s-hot); stroke-width: 1.5; }
 .paper { fill: var(--s-ink); }
-.pa1 { fill: #9fd6bf; } .pa2 { fill: #c9e8da; } .pa3 { fill: #7fbfa6; }
+.pa1 { fill: #aab4ff; } .pa2 { fill: #d6dbff; } .pa3 { fill: #8392f2; }
 .pas { fill: var(--s-art); }
 
 .stage-rail { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--s-line); }
@@ -233,13 +234,13 @@ dd { color: var(--muted); font-size: 15.5px; }
    Contact + footer
    ========================================================================== */
 .contact { border-top: 0; background: var(--block-bg); color: var(--block-ink); padding: 120px 0 110px; }
-.contact .mark { background: var(--block-hot); color: var(--block-bg); }
+.contact .mark { background: var(--block-ink); color: var(--block-bg); }
 .contact-lede { max-width: 520px; margin-top: 30px; color: color-mix(in srgb, var(--block-ink) 78%, transparent); font-size: 20px; line-height: 1.5; }
 .contact-mail { display: inline-block; margin-top: 44px; font-family: var(--display); font-stretch: 75%; font-variation-settings: "wdth" 75; font-size: clamp(32px, 6.4vw, 92px); font-weight: 700; line-height: 1; letter-spacing: -0.015em; border-bottom: 4px solid var(--block-hot); overflow-wrap: anywhere; transition: color 150ms; }
 .contact-mail:hover { color: var(--block-hot); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 36px; font-size: 17px; font-weight: 500; }
 .contact-links a:hover { color: var(--block-hot); }
-.site-footer { background: var(--block-bg); color: color-mix(in srgb, var(--block-ink) 62%, transparent); font: 13px var(--mono); }
+.site-footer { background: var(--block-bg); color: color-mix(in srgb, var(--block-ink) 82%, transparent); font: 13px var(--mono); }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 26px; border-top: 1px solid color-mix(in srgb, var(--block-ink) 22%, transparent); }
 .footer-inner a:hover { color: var(--block-hot); }
 
@@ -267,7 +268,7 @@ dd { color: var(--muted); font-size: 15.5px; }
   .hero { padding: 116px 0 60px; }
   .section { padding: 72px 0; }
   .case { padding: 52px 0 60px; }
-  .stage { box-shadow: 5px 5px 0 var(--hot); }
+  .stage { box-shadow: 5px 5px 0 var(--blue); }
   .rail-step { padding: 11px 2px; text-align: center; font-size: 0; }
   .rail-step b { margin: 0; font-size: 13px; }
   .stage-foot { grid-template-columns: 1fr; gap: 10px; padding: 14px 14px 8px; }

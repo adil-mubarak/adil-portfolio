@@ -75,16 +75,16 @@ export default function VanforceScene({ t }) {
       {STOPS.map((s, i) => {
         const here = visited[i];
         const pop = easeOut(seg(t, LEGS[i][1] + 100, LEGS[i][1] + 450));
-        const showOrder = t > LEGS[i][1] && t < 8400;
+        const showOrder = t > LEGS[i][1] && t < (i < LEGS.length - 1 ? LEGS[i + 1][0] + 200 : 8400);
         return (
           <g key={s.name} opacity={seg(t, 700 + i * 260, 1100 + i * 260)}>
             <circle cx={s.p[0]} cy={s.p[1]} r="11" className={here ? "fo" : "fp"} stroke={here ? "var(--s-ok)" : "var(--s-dim)"} strokeWidth="2" />
             <Txt x={s.p[0]} y={s.p[1] + 4} size="11" anchor="middle" cls={here ? "fb" : "fk"} weight={500}>{i + 1}</Txt>
             <Txt x={s.p[0] + (s.p[0] > 220 ? -18 : 18)} y={s.p[1] + 28} size="11" cls="fd" anchor={s.p[0] > 220 ? "end" : "start"}>{s.name}</Txt>
             {showOrder && (
-              <g opacity={pop} transform={`translate(${s.p[0] > 220 ? s.p[0] - 112 : s.p[0] + 16} ${s.p[1] - 40 + (1 - pop) * 8})`}>
-                <rect width="96" height="24" className="fo" />
-                <Txt x="48" y="16" size="11" cls="fb" anchor="middle" weight={500}>order confirmed</Txt>
+              <g opacity={pop} transform={`translate(${s.p[0] > 220 ? s.p[0] - 128 : s.p[0] + 16} ${s.p[1] - 40 + (1 - pop) * 8})`}>
+                <rect width="112" height="24" className="fo" />
+                <Txt x="56" y="16" size="11" cls="fb" anchor="middle" weight={500}>order confirmed</Txt>
               </g>
             )}
           </g>
@@ -127,9 +127,9 @@ export default function VanforceScene({ t }) {
         {[0, 1, 2].map((i) => {
           const p = easeOut(seg(t, 8600 + i * 450, 9000 + i * 450));
           return (
-            <g key={i} opacity={p} transform={`translate(${STOPS[i].p[0] > 220 ? STOPS[i].p[0] - 112 : STOPS[i].p[0] + 16} ${STOPS[i].p[1] - 40 + (1 - p) * 8})`}>
-              <rect width="96" height="24" className="fh" />
-              <Txt x="48" y="16" size="11" cls="fb" anchor="middle" weight={500}>paid · receipt</Txt>
+            <g key={i} opacity={p} transform={`translate(${STOPS[i].p[0] > 220 ? STOPS[i].p[0] - 128 : STOPS[i].p[0] + 16} ${STOPS[i].p[1] - 40 + (1 - p) * 8})`}>
+              <rect width="112" height="24" className="fh" />
+              <Txt x="56" y="16" size="11" cls="fb" anchor="middle" weight={500}>paid · receipt</Txt>
             </g>
           );
         })}
