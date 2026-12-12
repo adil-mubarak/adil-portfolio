@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://adil-portfolio-smoky.vercel.app/sitemap.xml
