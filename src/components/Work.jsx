@@ -1,70 +1,77 @@
 import React from "react";
 import Reveal from "./Reveal";
 import CaseStudy from "./CaseStudy";
-import InsightStage from "./stages/InsightStage";
-import AskStage from "./stages/AskStage";
-import WatchStage from "./stages/WatchStage";
-import VanforceStage from "./stages/VanforceStage";
-import TseepStage from "./stages/TseepStage";
+import Stage from "./Stage";
+import InsightScene, { insightDuration, insightPhases } from "./scenes/InsightScene";
+import AskScene, { askDuration, askPhases } from "./scenes/AskScene";
+import WatchScene, { watchDuration, watchPhases } from "./scenes/WatchScene";
+import VanforceScene, { vanDuration, vanPhases } from "./scenes/VanforceScene";
+import TseepScene, { tseepDuration, tseepPhases } from "./scenes/TseepScene";
+import PanelScene, { panelDuration, panelPhases } from "./scenes/PanelScene";
 
 export default function Work() {
   return (
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <Reveal className="section-head">
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="work-title">Work<sup>6</sup></h2>
           <p>
-            Client details stay private, so each project has a short animation of how it
-            works instead of screenshots. The data in them is made up. Scroll and they play.
+            Each project plays as a short animation of how it really works. Click a step to jump to it,
+            or pause. Client details stay private, so the data in every animation is made up.
           </p>
         </Reveal>
 
         <Reveal className="family">
-          <h3>Entaura <span>three services, one platform</span></h3>
-          <p>
-            Entaura shares sign-in, organizations and AI-provider settings across its products.
-            <strong> Insight</strong> is the one people open every day. <strong>Ask</strong> and <strong>Watch</strong> plug
-            into it: Ask finds evidence in documents, Watch keeps an eye on the data.
-          </p>
+          <h3>Entaura</h3>
+          <p>One platform, three services that share sign-in, organizations and AI-provider settings.</p>
+          <ul>
+            <li><strong>Insight</strong> answers questions about company data.</li>
+            <li><strong>Ask</strong> finds evidence inside documents.</li>
+            <li><strong>Watch</strong> monitors data and raises alerts.</li>
+          </ul>
         </Reveal>
 
         <CaseStudy
           id="insight"
-          kind="Entaura · Analytics"
+          kind="Entaura · analytics assistant"
           name="Insight"
-          tagline="Ask your company's data a question and get an answer you can trace."
-          intro="Insight is a multi-tenant analytics assistant. A company connects its databases, shapes the data in a model, then chats with it. There is no free-form text-to-SQL: the agent picks certified metrics from a closed vocabulary and a semantic layer writes the query, so every number can be checked."
+          tagline="Ask a company's data a question. Get an answer you can trace."
+          intro="A company connects its databases, shapes the data in a model, then chats with it. There is no free-form text-to-SQL: the agent picks certified metrics from a closed vocabulary and a semantic layer writes the query, so every number can be checked."
           built={[
-            "Access control: knowledge-base grants enforced across the document and chat APIs, and organization-level permissions limited to platform admins.",
-            "The monitor-creation flow in the UI, which hands a plain-language rule over to Watch.",
+            "Access control: knowledge-base grants enforced across the document and chat APIs, and organization permissions limited to platform admins.",
+            "The monitor-creation flow in the UI, which hands a plain-language rule to Watch.",
             "The Insight side of the Ask and Watch integrations, including document search and signed evidence.",
           ]}
           stack="Python agent, ClickHouse, dbt, PostgreSQL, Airbyte, React, TypeScript, ECharts"
         >
-          <InsightStage />
+          <Stage title="Insight" description="A question is turned into certified metrics, compiled to SQL by a semantic layer, verified by checks, and drawn as a chart." duration={insightDuration} phases={insightPhases}>
+            {(t) => <InsightScene t={t} />}
+          </Stage>
         </CaseStudy>
 
         <CaseStudy
           id="ask"
-          kind="Entaura · Documents"
+          kind="Entaura · document search"
           name="Ask"
           tagline="Search over uploaded documents, with the receipts."
-          intro="Ask parses, indexes and searches the files a team uploads to a knowledge base. It returns evidence and citations only. Insight writes the answer and keeps each citation linked to the message that used it. The same service powers the support assistant inside Vanforce's admin portal."
+          intro="Ask parses, indexes and searches the files a team uploads. It returns evidence and citations only. Insight writes the answer and keeps each citation linked to the message that used it. The same service powers the support assistant inside Vanforce's admin portal."
           built={[
             "Search and signed-evidence calls on the Insight side, so a citation opens the exact source it came from.",
             "Permission checks around documents, so people only reach evidence from knowledge bases they have been granted.",
           ]}
           stack="Python, PostgreSQL with pgvector, S3-compatible storage, a background document worker"
         >
-          <AskStage />
+          <Stage title="Ask" description="A document is uploaded, split into passages, embedded as vectors, searched with a question, and returned as cited evidence." duration={askDuration} phases={askPhases}>
+            {(t) => <AskScene t={t} />}
+          </Stage>
         </CaseStudy>
 
         <CaseStudy
           id="watch"
-          kind="Entaura · Monitoring"
+          kind="Entaura · monitoring and alerts"
           name="Watch"
           tagline="Describe what to watch for. Get told when it happens."
-          intro="Watch imports records through Airbyte and lets a user write a monitoring rule in plain language. An LLM interprets each change, and alerts go out through Slack, Telegram, email, webhooks or mobile push. Push only reaches people who actually have access to the underlying knowledge base."
+          intro="Watch imports records through Airbyte and lets a user write a monitoring rule in plain language. An LLM explains each change, and alerts go out through Slack, Telegram, email, webhooks or mobile push. Push only reaches people who still have access to the underlying knowledge base."
           built={[
             "Metric validation, so a monitor can only use metrics that exist and mean what the user expects.",
             "Knowledge-base validation that understands each company's own database schema.",
@@ -72,15 +79,17 @@ export default function Work() {
           ]}
           stack="Python, FastAPI, SQLAlchemy, APScheduler, React, OpenAI and Claude, APNs and FCM"
         >
-          <WatchStage />
+          <Stage title="Watch" description="A plain-language rule becomes a monitor, data syncs in, a metric crosses the threshold, an LLM explains it, and alerts are sent to channels with an access check on push." duration={watchDuration} phases={watchPhases}>
+            {(t) => <WatchScene t={t} />}
+          </Stage>
         </CaseStudy>
 
         <CaseStudy
           id="vanforce"
-          kind="Texol · Route-to-market"
+          kind="Texol · route-to-market platform"
           name="Vanforce"
           tagline="The platform behind a field-sales day."
-          intro="Vanforce is for companies that sell and distribute from vans. It covers customers, routes, visits, orders, stock, collections, targets and reporting, across a mobile app, an admin portal and a Go backend that keeps every company's data separate."
+          intro="Vanforce is for companies that sell and distribute from vans: customers, routes, visits, orders, stock, collections, targets and reporting. It spans a mobile app, an admin portal and a Go backend that keeps every company's data separate."
           built={[
             "Purchasing end to end: purchase orders, goods receipts that stay editable as drafts, purchase returns and supplier payment reversals.",
             "Warehouse lots and batch tracking, and the latest purchase price per product.",
@@ -89,15 +98,17 @@ export default function Work() {
           ]}
           stack="Go, MySQL, Redis, Goose migrations, Docker, React admin portal"
         >
-          <VanforceStage />
+          <Stage title="Vanforce" description="A route is planned, a rep visits customers capturing orders while van stock drops, payments are collected, and the day syncs to the admin portal." duration={vanDuration} phases={vanPhases}>
+            {(t) => <VanforceScene t={t} />}
+          </Stage>
         </CaseStudy>
 
         <CaseStudy
           id="tseep"
-          kind="Texol · Assessments"
+          kind="Texol · assessment platform"
           name="TSEEP"
           tagline="Intelligence assessments for people and for organizations."
-          intro="TSEEP is a multiple-choice assessment platform that profiles cognitive strengths such as logic, reasoning, memory and problem solving, then turns the results into reports. It serves individuals and organizations through separate candidate, admin and AI services."
+          intro="A multiple-choice platform that profiles cognitive strengths such as logic, reasoning, memory and problem solving, then turns results into reports. It serves individuals and organizations through separate candidate, admin and AI services."
           built={[
             "I'm the main author of the Go backend, about three of every four commits.",
             "The organization module: entry links with encrypted tokens, credentials, service plans, credits and transactions, contract status and assessment summaries.",
@@ -106,7 +117,29 @@ export default function Work() {
           ]}
           stack="Go, MySQL, Redis, Goose, Swagger, a Python AI service, React"
         >
-          <TseepStage />
+          <Stage title="TSEEP" description="A candidate opens an entry link, answers questions, scores form an ability profile, many candidates are consolidated, and a PDF report is generated." duration={tseepDuration} phases={tseepPhases}>
+            {(t) => <TseepScene t={t} />}
+          </Stage>
+        </CaseStudy>
+
+        <CaseStudy
+          id="panel-reader"
+          kind="Independent · open source"
+          name="Panel Reader"
+          tagline="A comic reader that finds the panels for you."
+          intro="Import a CBZ, CBR or PDF, mark it as comic, manga or webtoon, and Panel Reader finds each panel, lets you fix mistakes, and reads the page frame by frame. Detection runs on a Go backend with a Python AI service, or in the browser with an ONNX model."
+          built={[
+            "The Go backend: imports, page extraction, safe file handling, and revision-aware updates so edits from two places can't overwrite each other.",
+            "A hybrid detector: a model first, then a structural gutter detector that recovers missed panels, with counts reported for review.",
+            "A review editor with quality warnings, split and merge, page approval, and YOLO and COCO export.",
+            "In-browser inference that matched the Python reference on all 59 manga and 131 comic test pages.",
+          ]}
+          stack="Go, React, Python (YOLO, RF-DETR), ONNX Runtime Web, SQLite, Docker Compose"
+          link="https://github.com/adil-mubarak/panel-reader-backend"
+        >
+          <Stage title="Panel Reader" description="A comic archive is imported and classified, panels are detected and a missed one is recovered, the page is reviewed and approved, then read frame by frame." duration={panelDuration} phases={panelPhases}>
+            {(t) => <PanelScene t={t} />}
+          </Stage>
         </CaseStudy>
       </div>
     </section>
